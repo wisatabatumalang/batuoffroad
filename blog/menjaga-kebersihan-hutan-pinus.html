@@ -542,9 +542,15 @@
             color: white;
         }
 
-        .sticky-sidebar {
-            position: sticky;
-            top: 90px;
+        @media (min-width: 992px) {
+            .sticky-sidebar {
+                position: sticky;
+                position: -webkit-sticky;
+                top: 90px;
+                height: fit-content;
+                align-self: flex-start;
+                z-index: 10;
+            }
         }
 
         .sidebar-widget {
@@ -588,7 +594,10 @@
             text-decoration: none;
             font-size: 0.95rem;
             transition: 0.3s;
-            display: block;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.4;
             padding: 4px 0;
         }
 
@@ -599,15 +608,22 @@
 
         .toc-list i {
             font-size: 0.75rem;
-            margin-right: 8px;
+            margin-top: 4px;
+            flex-shrink: 0;
             color: var(--accent-blue);
         }
 
         .toc-header-toggle {
             cursor: pointer;
+            user-select: none;
             display: flex;
             justify-content: space-between;
             align-items: center;
+        }
+
+        .toc-header-toggle i {
+            transition: transform 0.3s ease;
+            color: var(--accent-blue);
         }
 
         .cta-widget {
@@ -1051,7 +1067,7 @@
                                     <h4 class="widget-title mb-0" style="border-bottom: none; padding-bottom: 0;">DAFTAR ISI</h4>
                                     <i class="fas fa-chevron-down ms-2" aria-hidden="true"></i>
                                 </div>
-                                <div class="toc-collapse-content mt-3" style="display: none;">
+                                <div class="toc-collapse-content mt-3">
                                     <ul class="toc-list">
                                         <li><a href="#bawa-sampah"><i class="fas fa-chevron-right"
                                                     aria-hidden="true"></i> Cara Membawa Pulang Sampah</a></li>
@@ -1263,9 +1279,6 @@
                                 }
 
                                 /* MOBILE TOC STYLING */
-                                .toc-mobile .toc-collapse-content {
-                                    display: none;
-                                }
 
                                 .toc-mobile {
                                     background: rgba(54, 27, 5, 0.7) !important;
@@ -1296,7 +1309,9 @@
                                     text-decoration: none !important;
                                     font-size: 0.95rem !important;
                                     display: flex !important;
-                                    align-items: center !important;
+                                    align-items: flex-start !important;
+                                    gap: 8px !important;
+                                    line-height: 1.4 !important;
                                     transition: color 0.2s ease !important;
                                 }
 
@@ -1307,7 +1322,8 @@
                                 .toc-mobile .toc-list i {
                                     color: var(--accent-blue, #E5890A) !important;
                                     font-size: 0.75rem !important;
-                                    margin-right: 8px !important;
+                                    margin-top: 4px !important;
+                                    flex-shrink: 0 !important;
                                 }
 
                                 .toc-header-toggle {
@@ -1548,14 +1564,7 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        const tocToggleBtn = document.getElementById('tocToggleBtn');
-        const tocContent = document.getElementById('tocContent');
-        if (tocToggleBtn && tocContent) {
-            tocToggleBtn.addEventListener('click', () => {
-                const isHidden = tocContent.style.display === 'none';
-                tocContent.style.display = isHidden ? 'block' : 'none';
-            });
-        }
+
 
         document.querySelectorAll('.toc-header-toggle').forEach(btn => {
             btn.addEventListener('click', function () {
